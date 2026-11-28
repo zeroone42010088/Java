@@ -141,3 +141,8 @@ x=3;
 x=x+1;
 
 int statusCode =  201; if (statusCode >=200 &&  statusCode <=299) {System.out.println("Sucess")} else {System.out.print("Failed")}
+
+SELECT endpoint, COUNT(*) AS slow_count
+FROM api_logs
+WHERE response_time_ms > 1000
+GROUP BY endpoint;
