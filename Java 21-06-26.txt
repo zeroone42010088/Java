@@ -146,3 +146,9 @@ SELECT endpoint, COUNT(*) AS slow_count
 FROM api_logs
 WHERE response_time_ms > 1000
 GROUP BY endpoint;
+
+SELECT endpoint, COUNT(*) AS error_count
+FROM api_logs
+WHERE status_code BETWEEN 500 AND 599
+GROUP BY endpoint
+ORDER BY error_count DESC;
