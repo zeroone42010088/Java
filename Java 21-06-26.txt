@@ -158,3 +158,9 @@ FROM api_logs
 WHERE status_code BETWEEN 400 AND 499
 GROUP BY status_code
 ORDER BY COUNT(*) DESC;
+
+SELECT endpoint, COUNT(*) AS error_count
+FROM api_logs
+WHERE status_code BETWEEN 400 AND 499
+GROUP BY endpoint
+HAVING COUNT(*) = 1;
