@@ -169,3 +169,11 @@ public static boolean isApiResponseValid(int statusCode, int responseTime) {
     return (statusCode == 200 || statusCode == 201)
             && responseTime <= 1000;
 }
+
+int[] statusCodes = {200, 404, 500, 201, 503};
+
+for (int i = 0; i < statusCodes.length; i++) {
+    if (statusCodes[i] >= 500 && statusCodes[i] <= 599) {
+        System.out.println(statusCodes[i]);
+    }
+}
